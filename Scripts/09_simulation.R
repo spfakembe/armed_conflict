@@ -170,8 +170,8 @@ type1_results
 type1_table <- type1_results |>
   dplyr::select(
     alpha,
-    adjusted_type1_error,
-    unadjusted_type1_error
+    unadjusted_type1_error,
+    adjusted_type1_error
   ) |>
   gt() |>
   tab_header(
@@ -179,18 +179,18 @@ type1_table <- type1_results |>
   ) |>
   cols_label(
     alpha = html("&alpha;<sub>1</sub>"),
-    adjusted_type1_error = "Adjusted",
-    unadjusted_type1_error = "Unadjusted"
+    unadjusted_type1_error = "Unadjusted",
+    adjusted_type1_error = "Adjusted"
   ) |>
   fmt_number(
     columns = c(
-      adjusted_type1_error,
-      unadjusted_type1_error
+      unadjusted_type1_error,
+      adjusted_type1_error
     ),
     decimals = 3
   ) |>
   cols_align(
-    align = "centre",
+    align = "center",
     columns = everything()
   ) |>
   tab_options(
